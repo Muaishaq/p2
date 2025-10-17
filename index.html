@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Coach: System Blueprints</title>
+    <title>TechTrust: System Blueprints</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Professional Tech (Deep Navy, Electric Blue, Mint Green) -->
-    <!-- Application Structure Plan: The application is a single-page explorer divided into four scrollable sections (Architecture, AI Flow, DFD, Metrics). This structure was chosen to logically group the three requested diagrams and the required Chart.js component, allowing the user to view all technical specifications sequentially on one page. Key interactions are highlight on hover for the Architecture diagram and click-to-toggle details for the Flow Chart nodes, prioritizing clarity and interactive learning. -->
-    <!-- Visualization & Content Choices: Report Info: System Tiers -> Goal: Organize -> Viz/Presentation: CSS/HTML Columns with Arrows -> Interaction: Highlight on Hover -> Justification: Clearly defines separation of duties and communication pathways. Library: Tailwind CSS. Report Info: Core AI Process -> Goal: Organize/Explain -> Viz/Presentation: HTML Flow Chart Nodes -> Interaction: Click to show detail -> Justification: Breaks down the complex logic of the Adaptive Coach into simple steps. Library: Tailwind CSS/Vanilla JS. Report Info: System Context -> Goal: Organize -> Viz/Presentation: HTML Boxes/Ovals/Rectangles (DFD simulation) -> Interaction: Static -> Justification: Shows system boundaries and main data entities at a high level. Library: Tailwind CSS. Report Info: AI Mode Usage -> Goal: Inform/Compare -> Viz/Presentation: Bar Chart -> Interaction: Dynamic/Hover for values -> Justification: Meets Chart.js requirement while showing usage distribution. Library: Chart.js. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- Chosen Palette: Professional Tech (Trust Blue, Verification Green, Secure Navy) -->
+    <!-- Application Structure Plan: Single-page explorer divided into four scrollable sections (Architecture, AI Flow, DFD, Metrics). All components reflect the TechTrust recruitment platform's data, users, and AI vetting process. -->
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -32,11 +31,11 @@
         }
         .flow-node:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(26, 35, 126, 0.3);
+            box-shadow: 0 8px 15px rgba(23, 75, 137, 0.3);
         }
         .arrow-v {
             width: 2px;
-            background-color: #1A237E;
+            background-color: #0F326D;
             height: 2rem;
             margin: 0.5rem auto;
             position: relative;
@@ -48,7 +47,7 @@
             left: -4px;
             border-style: solid;
             border-width: 8px 5px 0 5px;
-            border-color: #1A237E transparent transparent transparent;
+            border-color: #0F326D transparent transparent transparent;
         }
         .chart-container {
             position: relative;
@@ -63,98 +62,98 @@
 </head>
 <body class="p-4 md:p-12">
     <header class="text-center mb-12">
-        <h1 class="text-4xl font-extrabold text-[#1A237E]">AI Coach System Blueprints</h1>
-        <p class="text-xl text-gray-500 mt-2">Interactive exploration of the System Architecture, Data Flow, and Core AI Logic.</p>
+        <h1 class="text-4xl font-extrabold text-[#0F326D]">TechTrust Platform Blueprints</h1>
+        <p class="text-xl text-gray-500 mt-2">Visualization of the System Architecture, AI Vetting Flow, and Context Data Flow.</p>
     </header>
 
     <!-- SECTION 1: SYSTEM ARCHITECTURE -->
     <section id="architecture" class="section-card mb-12">
-        <h2 class="text-3xl font-bold text-[#1A237E] mb-6 border-b pb-2">1. Three-Tier System Architecture</h2>
-        <p class="text-gray-600 mb-8">This structure separates presentation, logic, and data storage, ensuring parallel development and system scalability. Hover over any box to highlight its owner.</p>
+        <h2 class="text-3xl font-bold text-[#0F326D] mb-6 border-b pb-2">1. Three-Tier System Architecture</h2>
+        <p class="text-gray-600 mb-8">Separating presentation, application logic, and data ensures scalability and specialized focus on the core AI vetting engine.</p>
 
         <div class="flex flex-col md:flex-row justify-between space-y-8 md:space-y-0 md:space-x-8 text-center">
             
-            <!-- Tier 1: Client -->
+            <!-- Tier 1: Presentation -->
             <div id="tier-client" class="flex flex-col items-center w-full">
-                <div class="p-6 bg-white border-4 border-[#4FC3F7] rounded-xl shadow-lg w-full transition-all duration-300 hover:scale-[1.02]">
-                    <p class="text-xl font-bold text-[#4FC3F7]">Tier 1: Client / Presentation</p>
-                    <p class="text-gray-700 mt-2">Web Application UI (HTML/JS)</p>
+                <div class="p-6 bg-white border-4 border-[#2563EB] rounded-xl shadow-lg w-full transition-all duration-300 hover:scale-[1.02]">
+                    <p class="text-xl font-bold text-[#2563EB]">Tier 1: Client / Presentation</p>
+                    <p class="text-gray-700 mt-2">Web & Mobile UIs (Applicant & Recruiter)</p>
                 </div>
                 <div class="arrow-v my-4"></div>
                 <div class="p-4 bg-gray-100 rounded-lg w-full text-sm text-gray-600">
-                    <p class="font-bold text-[#1A237E] transition-all duration-300">USER INPUT & DISPLAY</p>
-                    <p>Handles: User Auth, Task CRUD, Timer UI, Coach Output.</p>
+                    <p class="font-bold text-[#0F326D] transition-all duration-300">USER INTERFACES</p>
+                    <p>Handles: Profile Creation, Job Search, Application Forms, Recruiter Dashboards.</p>
                 </div>
             </div>
 
-            <!-- Tier 2: Backend -->
+            <!-- Tier 2: Application Logic -->
             <div id="tier-backend" class="flex flex-col items-center w-full">
-                <div class="p-6 bg-white border-4 border-[#1A237E] rounded-xl shadow-lg w-full transition-all duration-300 hover:scale-[1.02]">
-                    <p class="text-xl font-bold text-[#1A237E]">Tier 2: Backend / Data Logic</p>
-                    <p class="text-gray-700 mt-2">Firebase (Firestore, Auth, RLS)</p>
+                <div class="p-6 bg-white border-4 border-[#0F326D] rounded-xl shadow-lg w-full transition-all duration-300 hover:scale-[1.02]">
+                    <p class="text-xl font-bold text-[#0F326D]">Tier 2: Backend / Core Logic</p>
+                    <p class="text-gray-700 mt-2">Application & API Gateway (Node/Python)</p>
                 </div>
                 <div class="arrow-v my-4"></div>
                 <div class="p-4 bg-gray-100 rounded-lg w-full text-sm text-gray-600">
-                    <p class="font-bold text-[#4FC3F7] transition-all duration-300">DATA & RLS</p>
-                    <p>Stores: Tracks, Quotas, Advices, User History.</p>
+                    <p class="font-bold text-[#2563EB] transition-all duration-300">BUSINESS & MATCHING RULES</p>
+                    <p>Handles: Subscription Logic, Job Matching, Authorization, Rate Limiting.</p>
                 </div>
             </div>
             
-            <!-- Tier 3: External Service -->
+            <!-- Tier 3: Data & Services -->
             <div id="tier-external" class="flex flex-col items-center w-full">
-                <div class="p-6 bg-white border-4 border-[#69F0AE] rounded-xl shadow-lg w-full transition-all duration-300 hover:scale-[1.02]">
-                    <p class="text-xl font-bold text-[#69F0AE]">Tier 3: External / AI Services</p>
-                    <p class="text-gray-700 mt-2">Node.js Gateway & LLM API</p>
+                <div class="p-6 bg-white border-4 border-[#10B981] rounded-xl shadow-lg w-full transition-all duration-300 hover:scale-[1.02]">
+                    <p class="text-xl font-bold text-[#10B981]">Tier 3: Data / AI Services</p>
+                    <p class="text-gray-700 mt-2">Firestore & External LLM (Verification Engine)</p>
                 </div>
                 <div class="arrow-v my-4"></div>
                 <div class="p-4 bg-gray-100 rounded-lg w-full text-sm text-gray-600">
-                    <p class="font-bold text-[#1A237E] transition-all duration-300">AI COACHING LOGIC</p>
-                    <p>Handles: Plan Mode, Resilience Mode, Projection Mode.</p>
+                    <p class="font-bold text-[#0F326D] transition-all duration-300">VETTING & STORAGE</p>
+                    <p>Stores: Vetting Results, Raw Profile Data, Job Listings. Runs AI Vetting.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: CORE AI EXECUTION FLOW CHART -->
+    <!-- SECTION 2: CORE AI VETTING FLOW CHART -->
     <section id="flowchart" class="section-card mb-12">
-        <h2 class="text-3xl font-bold text-[#1A237E] mb-6 border-b pb-2">2. Core AI Adaptive Coaching Flow</h2>
-        <p class="text-gray-600 mb-8">This flow outlines the AI's decision process for offering personalized guidance. Click any node to view the corresponding mode's function.</p>
+        <h2 class="text-3xl font-bold text-[#0F326D] mb-6 border-b pb-2">2. Core AI Credential Vetting Flow Chart</h2>
+        <p class="text-gray-600 mb-8">This flow outlines the AI's core process for verifying a professional's claims and generating a 'Trust Score'. Click any node to view details.</p>
 
         <div class="flex flex-col items-center space-y-6">
             
-            <div id="start" class="flow-node bg-white text-[#1A237E] border-2 border-[#1A237E] rounded-full w-48 font-semibold">START: Daily Directive Popup</div>
+            <div id="start" class="flow-node bg-white text-[#0F326D] border-2 border-[#0F326D] rounded-full w-64 font-semibold">START: Candidate Submits Profile/Claim</div>
             <div class="arrow-v h-10"></div>
             
-            <div id="process-1" data-detail="Checks current system state (time of day, streak status, recent plan adherence) and user data (personality profile, historical energy dips)." class="flow-node bg-[#69F0AE] text-[#1A237E] rounded-lg shadow-md w-64 font-semibold">PROCESS: CHECK USER STATE & CONTEXT</div>
+            <div id="process-1" data-detail="The system sends structured data (skills, experience, education claims) to the AI service for initial cross-referencing against public/internal data." class="flow-node bg-[#10B981] text-[#0F326D] rounded-lg shadow-md w-72 font-semibold">PROCESS 1: INITIAL AI VETTING & CROSS-REFERENCE</div>
             <div class="arrow-v h-10"></div>
             
-            <div id="decision" data-detail="The AI determines if the user is in a state of high friction (e.g., missed quota, high stress/distraction flag, or end of a focused session)." class="flow-node bg-[#4FC3F7] text-[#1A237E] border-4 border-[#1A237E] rounded-xl shadow-xl w-72 font-bold transform skew-x-[-15deg] transition-all duration-300">DECISION: HIGH FRICTION DETECTED?</div>
+            <div id="decision" data-detail="The AI calculates an initial Confidence Score based on data consistency and external verification API results (e.g., certification status, past employment checks)." class class="flow-node bg-[#2563EB] text-white border-4 border-[#0F326D] rounded-xl shadow-xl w-72 font-bold transform skew-x-[-15deg] transition-all duration-300">DECISION: CONFIDENCE SCORE > 90%?</div>
             
             <div class="flex w-full justify-around">
                 <div class="flex flex-col items-center">
-                    <div class="text-gray-500 text-sm italic mr-2">YES (Needs Help)</div>
+                    <div class="text-gray-500 text-sm italic mr-2">YES (Verified)</div>
                     <div class="arrow-v h-10 rotate-0"></div>
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="text-gray-500 text-sm italic ml-2">NO (On Track)</div>
+                    <div class="text-gray-500 text-sm italic ml-2">NO (Needs Review)</div>
                     <div class="arrow-v h-10 rotate-0"></div>
                 </div>
             </div>
 
             <div class="flex w-full justify-around">
                 <!-- YES Path -->
-                <div id="resilience-mode" data-detail="RESILIENCE MODE: The AI offers tailored, supportive advice. Suggestions include taking a micro-break, simplifying the current task, or invoking a 'Quick Win' Quota to regain momentum." class="flow-node bg-red-100 text-red-700 border-2 border-red-400 rounded-lg shadow-md w-64 font-semibold hover:bg-red-200">ACTION: RESILIENCE MODE</div>
+                <div id="verified-path" data-detail="TRUST SCORE ASSIGNMENT: The profile is marked 'Verified', receives a high Trust Score, and is prominently featured in Recruiter search results." class="flow-node bg-green-100 text-green-700 border-2 border-green-400 rounded-lg shadow-md w-64 font-semibold hover:bg-green-200">ACTION: ASSIGN HIGH TRUST SCORE</div>
                 
                 <!-- NO Path -->
-                <div id="plan-mode" data-detail="PLAN MODE: The AI analyzes the user's task list (Active Tracks) and suggests the optimal next task, reorders subtasks, or offers a brief motivational prompt based on their success trends." class="flow-node bg-green-100 text-green-700 border-2 border-green-400 rounded-lg shadow-md w-64 font-semibold hover:bg-green-200">ACTION: PLAN MODE</div>
+                <div id="coaching-path" data-detail="AI COACHING: The candidate receives targeted, value-driven feedback on how to improve their profile, what claims to clarify, or what credentials to submit to increase their score." class="flow-node bg-yellow-100 text-yellow-700 border-2 border-yellow-400 rounded-lg shadow-md w-64 font-semibold hover:bg-yellow-200">ACTION: GENERATE AI COACHING FEEDBACK</div>
             </div>
             
             <div class="arrow-v h-10"></div>
             
-            <div id="end" class="flow-node bg-[#1A237E] text-white border-2 border-[#1A237E] rounded-full w-48 font-semibold">END: Update Today Plan & Log Interaction</div>
+            <div id="end" class="flow-node bg-[#0F326D] text-white border-2 border-[#0F326D] rounded-full w-64 font-semibold">END: Update Profile Status & Enable Matchmaking</div>
             
             <div id="detail-box" class="mt-8 p-6 bg-gray-50 border border-gray-200 rounded-lg w-full max-w-2xl text-left text-gray-700 hidden">
-                <p class="font-bold text-[#1A237E] mb-2">Selected Mode Detail:</p>
+                <p class="font-bold text-[#0F326D] mb-2">Selected Step Detail:</p>
                 <p id="detail-content" class="italic"></p>
             </div>
         </div>
@@ -162,43 +161,49 @@
 
     <!-- SECTION 3: DFD LEVEL 0 (Context) -->
     <section id="dfd" class="section-card mb-12">
-        <h2 class="text-3xl font-bold text-[#1A237E] mb-6 border-b pb-2">3. Data Flow Diagram (DFD Level 0)</h2>
-        <p class="text-gray-600 mb-8">This context-level diagram illustrates the primary components and data flows within the system boundary.</p>
+        <h2 class="text-3xl font-bold text-[#0F326D] mb-6 border-b pb-2">3. Data Flow Diagram (DFD Level 0) - Context</h2>
+        <p class="text-gray-600 mb-8">This context diagram shows the TechTrust system boundary, the main external entities, and the high-level data flows.</p>
         
         <div class="flex flex-col items-center space-y-12">
             
-            <!-- External Entity: User -->
-            <div class="p-4 bg-gray-300 border-2 border-gray-700 w-64 text-center font-bold text-gray-800">EXTERNAL: User</div>
+            <!-- External Entity 1: Tech Professional (Applicant) -->
+            <div class="p-4 bg-gray-300 border-2 border-gray-700 w-64 text-center font-bold text-gray-800">EXTERNAL ENTITY: Tech Professional</div>
+            <div class="text-sm italic text-gray-500">Profile Data & Applications ➡️</div>
+            <div class="text-sm italic text-gray-500">⬅️ Job Matches & AI Coaching</div>
             <div class="arrow-v"></div>
 
-            <!-- Process: AI Coach System -->
-            <div class="p-10 border-4 border-[#1A237E] rounded-full w-96 h-96 flex items-center justify-center text-center bg-[#4FC3F7] shadow-xl relative">
-                <h3 class="text-2xl font-extrabold text-[#1A237E] uppercase">AI EXECUTION COACH SYSTEM</h3>
+            <!-- Process: TechTrust System -->
+            <div class="p-10 border-4 border-[#0F326D] rounded-full w-96 h-96 flex items-center justify-center text-center bg-[#2563EB] shadow-xl relative">
+                <h3 class="text-2xl font-extrabold text-white uppercase">TECHTRUST PLATFORM (0)</h3>
                 
-                <!-- Inner Data Store -->
-                <div class="absolute top-4 left-1/2 transform -translate-x-1/2 p-2 bg-white w-48 border-b-2 border-t-2 border-gray-400 text-sm text-gray-700 font-medium">D1: User Data Store</div>
+                <!-- Inner Data Store (Simulated) -->
+                <div class="absolute top-4 left-1/2 transform -translate-x-1/2 p-2 bg-white w-48 border-b-2 border-t-2 border-gray-400 text-sm text-gray-700 font-medium">D1: Vetting & Profile Database</div>
                 
-                <!-- Inner Entity: LLM -->
-                <div class="absolute bottom-4 right-4 p-2 bg-gray-200 border border-gray-500 text-sm text-gray-700 font-medium">External: LLM Service (Gemini)</div>
+                <!-- Inner Entity: AI Vetting Service -->
+                <div class="absolute bottom-4 right-4 p-2 bg-gray-200 border border-gray-500 text-sm text-gray-700 font-medium">External: AI Vetting Service</div>
 
-                <!-- Arrows (simulated) -->
-                <div class="absolute top-1/2 -left-16 transform -translate-y-1/2 text-lg text-[#1A237E] font-bold">Data In ➡️</div>
-                <div class="absolute top-1/2 -right-16 transform -translate-y-1/2 text-lg text-[#1A237E] font-bold">⬅️ Output</div>
+                <!-- Entity 2: Recruiter on the side -->
+                <div class="absolute top-1/2 right-[-140px] transform -translate-y-1/2 p-4 bg-gray-300 border-2 border-gray-700 w-48 text-center font-bold text-gray-800">Recruiter/Employer</div>
+                <div class="absolute top-1/2 right-[-125px] transform translate-x-1/2 -mt-12 text-sm italic text-gray-500">Job Listings ➡️</div>
+                <div class="absolute top-1/2 right-[-140px] transform translate-x-1/2 mt-12 text-sm italic text-gray-500">⬅️ Vetted Candidates & Invoices</div>
+
             </div>
 
-            <!-- External Entity: System Admin (Implicit) -->
+            <!-- External Entity 3: External Credential Sources -->
             <div class="arrow-v"></div>
-            <div class="p-4 bg-gray-300 border-2 border-gray-700 w-64 text-center font-bold text-gray-800">EXTERNAL: Admin/Telemetry</div>
+            <div class="text-sm italic text-gray-500">⬅️ Vetting Status Requests</div>
+            <div class="text-sm italic text-gray-500">External Verification Data ➡️</div>
+            <div class="p-4 bg-gray-300 border-2 border-gray-700 w-64 text-center font-bold text-gray-800">EXTERNAL ENTITY: Credential Sources</div>
         </div>
     </section>
 
-    <!-- SECTION 4: AI MODE USAGE METRICS (Chart.js Requirement) -->
+    <!-- SECTION 4: AI VETTING EFFICIENCY METRICS (Chart.js Requirement) -->
     <section id="metrics" class="section-card">
-        <h2 class="text-3xl font-bold text-[#1A237E] mb-6 border-b pb-2">4. AI Mode Usage Metrics (Hypothetical)</h2>
-        <p class="text-gray-600 mb-8">The AI Coach has four primary operational modes. This bar chart illustrates the expected distribution of coaching interactions for an average power user, highlighting the importance of the **Plan Mode** in daily use.</p>
+        <h2 class="text-3xl font-bold text-[#0F326D] mb-6 border-b pb-2">4. Recruiter Efficiency Metrics (Hypothetical)</h2>
+        <p class="text-gray-600 mb-8">This chart shows the projected time saved by recruiters using TechTrust's pre-vetted candidates compared to traditional sourcing methods, justifying the premium model.</p>
 
         <div class="chart-container">
-            <canvas id="modeUsageChart"></canvas>
+            <canvas id="timeSavedChart"></canvas>
         </div>
     </section>
 
@@ -214,97 +219,70 @@
                 const detail = node.dataset.detail;
                 detailContent.textContent = detail;
                 detailBox.classList.remove('hidden');
-                document.querySelectorAll('#flowchart .flow-node').forEach(n => n.classList.remove('scale-[1.05]'));
-                node.classList.add('scale-[1.05]');
+                document.querySelectorAll('#flowchart .flow-node').forEach(n => n.classList.remove('scale-[1.05]', 'shadow-2xl'));
+                node.classList.add('scale-[1.05]', 'shadow-2xl');
             });
         });
 
-        const tiers = document.querySelectorAll('#tier-client, #tier-backend, #tier-external');
-        tiers.forEach(tier => {
-            const innerElements = tier.querySelectorAll('p');
-            tier.addEventListener('mouseenter', () => {
-                innerElements.forEach(el => el.classList.add('text-[#4FC3F7]'));
-                tier.querySelector('div:first-child').classList.add('shadow-xl');
-            });
-            tier.addEventListener('mouseleave', () => {
-                innerElements.forEach(el => el.classList.remove('text-[#4FC3F7]'));
-                tier.querySelector('div:first-child').classList.remove('shadow-xl');
-            });
-        });
-
-        function wrapLabel(label, maxChars = 16) {
-            if (label.length <= maxChars) return label;
-            const words = label.split(' ');
-            let lines = [];
-            let currentLine = '';
-            words.forEach(word => {
-                if ((currentLine + ' ' + word).trim().length > maxChars && currentLine.length > 0) {
-                    lines.push(currentLine.trim());
-                    currentLine = word;
-                } else {
-                    currentLine += (currentLine.length > 0 ? ' ' : '') + word;
-                }
-            });
-            if (currentLine) lines.push(currentLine.trim());
-            return lines;
-        }
-
-        const modeData = {
+        // Chart.js for Time Saved
+        const timeData = {
             labels: [
-                'Plan Mode (Daily Optimization)',
-                'Resilience Mode (Mid-Session Help)',
-                'Projection Mode (Weekly/Monthly)',
-                'Recovery Mode (Missed Days)'
+                'Time to Review 100 CVs',
+                'Time to Interview 10 Candidates',
+                'Time to Final Hire'
             ],
-            data: [60, 25, 10, 5], 
-            colors: ['#1A237E', '#4FC3F7', '#69F0AE', '#9CA3AF']
+            techTrustData: [4, 10, 20], // Hours
+            traditionalData: [20, 20, 40], // Hours
         };
-
-        const wrappedLabels = modeData.labels.map(label => wrapLabel(label));
-
-        new Chart(document.getElementById('modeUsageChart').getContext('2d'), {
+        
+        new Chart(document.getElementById('timeSavedChart').getContext('2d'), {
             type: 'bar',
             data: {
-                labels: wrappedLabels,
-                datasets: [{
-                    label: 'Interaction Percentage',
-                    data: modeData.data,
-                    backgroundColor: modeData.colors,
-                    borderColor: modeData.colors.map(c => c),
-                    borderWidth: 1
-                }]
+                labels: timeData.labels,
+                datasets: [
+                    {
+                        label: 'TechTrust (Vetted)',
+                        data: timeData.techTrustData,
+                        backgroundColor: '#10B981',
+                        borderColor: '#059669',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Traditional Sourcing',
+                        data: timeData.traditionalData,
+                        backgroundColor: '#2563EB',
+                        borderColor: '#1D4ED8',
+                        borderWidth: 1
+                    }
+                ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                indexAxis: 'y',
                 scales: {
-                    x: {
+                    y: {
                         beginAtZero: true,
-                        max: 100,
-                        title: { display: true, text: 'Percentage of AI Interactions' }
+                        title: { display: true, text: 'Time (Hours)' }
+                    },
+                    x: {
+                        ticks: {
+                            callback: function(value, index, ticks) {
+                                return value;
+                            }
+                        }
                     }
                 },
                 plugins: {
-                    legend: { display: false },
+                    legend: { position: 'top' },
                     tooltip: {
                         callbacks: {
-                            title: function(tooltipItems) {
-                                const item = tooltipItems[0];
-                                let label = item.chart.data.labels[item.dataIndex];
-                                if (Array.isArray(label)) {
-                                  return label.join(' ');
-                                } else {
-                                  return label;
-                                }
-                            },
                             label: function(context) {
                                 let label = context.dataset.label || '';
                                 if (label) {
                                     label += ': ';
                                 }
-                                if (context.parsed.x !== null) {
-                                    label += context.parsed.x + '%';
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + ' hours';
                                 }
                                 return label;
                             }
